@@ -360,8 +360,8 @@ main { display: grid; grid-template-columns: 1fr 1fr; min-height: calc(100vh - 6
 
 <script>
 // ─── API KEYS ───────────────────────────────────────────────
-function getClaudeKey() { return localStorage.getItem('rg_claude_key') || ''; }
-function getGeminiKey() { return localStorage.getItem('rg_gemini_key') || ''; }
+function getClaudeKey() { return localStorage.getItem('claude_key') || ''; }
+function getGeminiKey() { return localStorage.getItem('gemini_key') || ''; }
 
 function saveKeys() {
   const ck = document.getElementById('claudeKeyInput').value.trim();
@@ -374,13 +374,13 @@ function saveKeys() {
     document.getElementById('geminiKeyError').classList.add('visible'); ok = false;
   } else { document.getElementById('geminiKeyError').classList.remove('visible'); }
   if (!ok) return;
-  localStorage.setItem('rg_claude_key', ck);
-  localStorage.setItem('rg_gemini_key', gk);
+  localStorage.setItem('claude_key', ck);
+  localStorage.setItem('gemini_key', gk);
   showApp();
 }
 function resetKeys() {
-  localStorage.removeItem('rg_claude_key');
-  localStorage.removeItem('rg_gemini_key');
+  localStorage.removeItem('claude_key');
+  localStorage.removeItem('gemini_key');
   document.getElementById('claudeKeyInput').value = '';
   document.getElementById('geminiKeyInput').value = '';
   document.getElementById('claudeKeyError').classList.remove('visible');
@@ -463,7 +463,7 @@ function loadFile(file) {
 // ─── GEMINI ANALYSIS ────────────────────────────────────────
 async function runGeminiAnalysis() {
   const apiKey = getGeminiKey();
-  const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key=${apiKey}`;
+  const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${apiKey}`;
 
   const prompt = `Analyze this image and extract visual layers as a structured JSON object. Be precise and objective — no subjective interpretations.
 
